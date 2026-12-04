@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>하늘에서 섬까지</title>
+<style>
+  :root{--gold:#ffd9a0;--ink:#0a0f1a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#eef2f8;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;user-select:none}
+  canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .layer{position:fixed;pointer-events:none}
+  #cross{left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff9;transition:.15s}
+  #cross.on{width:12px;height:12px;margin:-6px;background:#ffd9a0;box-shadow:0 0 12px #ffd9a0}
+  #hint{left:50%;top:58%;transform:translateX(-50%);padding:7px 16px;background:#000a;border:1px solid #ffffff30;border-radius:20px;font-size:15px;opacity:0;transition:.15s;white-space:nowrap}
+  #hint.on{opacity:1}
+  #hint b{color:var(--gold)}
+  #obj{left:20px;top:18px;max-width:360px;padding:12px 16px;background:linear-gradient(90deg,#000b,#0000);font-size:14px;line-height:1.7;border-left:2px solid var(--gold)}
+  #obj h4{margin:0 0 4px;font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:700}
+  #obj .done{color:#8fd49b;text-decoration:line-through;opacity:.8}
+  #hp{right:22px;top:16px;font-size:20px;letter-spacing:4px;text-shadow:0 0 6px #000}
+  #album{right:20px;bottom:18px;font-size:13px;color:#cfd8e8;text-align:right;line-height:1.6;text-shadow:0 0 5px #000}
+  #toast{left:50%;top:14%;transform:translateX(-50%) translateY(-8px);padding:10px 22px;background:#000c;border:1px solid var(--gold);border-radius:8px;font-size:16px;opacity:0;transition:.4s;white-space:pre-line;text-align:center}
+  #toast.on{opacity:1;transform:translateX(-50%)}
+  #vf{inset:0;display:none}
+  #vf.on{display:block}
+  #vf i{position:absolute;width:56px;height:56px;border:2px solid #fff;opacity:.85}
+  #vf i:nth-child(1){left:12%;top:14%;border-right:0;border-bottom:0}
+  #vf i:nth-child(2){right:12%;top:14%;border-left:0;border-bottom:0}
+  #vf i:nth-child(3){left:12%;bottom:14%;border-right:0;border-top:0}
+  #vf i:nth-child(4){right:12%;bottom:14%;border-left:0;border-top:0}
+  #vf span{position:absolute;left:12%;top:calc(14% - 26px);font:12px monospace;color:#ff5a4a;letter-spacing:.15em}
+  #vf em{position:absolute;right:12%;top:calc(14% - 26px);font:12px monospace;color:#fff;font-style:normal}
+  #thumb{left:20px;bottom:22px;width:176px;padding:7px 7px 22px;background:#f4efe6;color:#222;font-size:12px;transform:rotate(-4deg) translateY(160px);transition:transform .5s cubic-bezier(.2,.9,.3,1);box-shadow:0 8px 24px #000a}
+  #thumb.on{transform:rotate(-4deg) translateY(0)}
+  #thumb canvas{width:100%;display:block;background:#222}
+  #thumb div{margin-top:5px;text-align:center}
+  #bars .b{position:fixed;left:0;right:0;height:0;background:#000;transition:height .9s cubic-bezier(.3,.8,.3,1);z-index:5}
+  #bars .t{top:0}#bars .m{bottom:0}
+  #bars.on .b{height:11vh}
+  #sub{left:50%;bottom:calc(11vh + 22px);transform:translateX(-50%);width:min(900px,90vw);text-align:center;font-size:clamp(17px,2.1vw,25px);line-height:1.6;text-shadow:0 2px 8px #000,0 0 3px #000;z-index:6;opacity:0;transition:opacity .35s}
+  #sub.on{opacity:1}
+  #sub .who{display:block;font-size:.62em;letter-spacing:.25em;color:var(--gold);margin-bottom:2px}
+  #skip{right:24px;bottom:calc(11vh + 18px);padding:9px 18px;font-size:14px;color:#fff;background:#2a2e36d0;border-radius:8px;z-index:6;opacity:0;pointer-events:none;cursor:pointer;transition:opacity .4s}
+  #skip.on{opacity:1;pointer-events:auto}
+  #skip:hover{background:#3a404c}
+  #sub.top{bottom:auto;top:calc(11vh + 22px);font-style:italic}
+  #dlg{left:50%;bottom:26px;transform:translateX(-50%);width:min(760px,92vw);background:#0a1220f0;border:1px solid #3b4f78;border-radius:14px;padding:16px 22px 14px;display:none;pointer-events:auto;box-shadow:0 12px 40px #000c}
+  #dlg.on{display:block}
+  #dlg .who{color:var(--gold);font-weight:700;margin-bottom:6px;letter-spacing:.06em}
+  #dlg .txt{line-height:1.75;font-size:17px;min-height:3.2em;white-space:pre-wrap}
+  #dlg .ch button{display:block;width:100%;margin-top:8px;padding:10px 14px;text-align:left;background:#182544;color:#eef2f8;border:1px solid #34507f;border-radius:8px;font-size:15px;cursor:pointer;font-family:inherit}
+  #dlg .ch button:hover{background:#26396a}
+  #dlg .nx{text-align:right;font-size:12px;color:#9fb3d1;margin-top:4px}
+  #note{inset:0;display:none;align-items:center;justify-content:center;background:#000a;pointer-events:auto;z-index:8}
+  #note.on{display:flex}
+  #note .paper{width:min(560px,88vw);max-height:80vh;overflow:auto;background:#efe6d2;color:#2b2218;padding:28px 34px;border-radius:4px;box-shadow:0 20px 60px #000;transform:rotate(-1deg);font-family:'Nanum Pen Script','Gamja Flower','Noto Serif KR',serif;font-size:21px;line-height:1.8;white-space:pre-wrap}
+  #note h3{margin:0 0 8px;font:700 13px sans-serif;letter-spacing:.2em;color:#8a6a3a}
+  #note .close{margin-top:14px;font:13px sans-serif;color:#7a6a50;text-align:right}
+  #title{inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 60%,#1a2b4a 0%,#05080f 70%);z-index:9;pointer-events:auto}
+  #title.on{display:flex}
+  #title h1{font-size:clamp(34px,6vw,72px);margin:0;letter-spacing:.14em;font-weight:300;color:#fff;text-shadow:0 0 40px #4a78c0}
+  #title p{margin:14px 0 40px;color:#a9bbd8;letter-spacing:.35em;font-size:14px}
+  #title .go{padding:14px 44px;border:1px solid #ffffff60;border-radius:2px;letter-spacing:.4em;font-size:15px;animation:pulse 2.4s infinite}
+  #pidin{width:260px;padding:12px 16px;margin-bottom:18px;text-align:center;font-size:17px;letter-spacing:.1em;color:#fff;background:#0b1424cc;border:1px solid #ffffff50;border-radius:2px;outline:none;font-family:inherit}
+  #pidin:focus{border-color:#ffd9a0}
+  #pidtag{left:50%;top:14px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:#ffffffa0;text-shadow:0 0 6px #000;z-index:2}
+  #title .go{cursor:pointer}
+  #title .keys{margin-top:44px;color:#8195b6;font-size:13px;line-height:2}
+  @keyframes pulse{50%{background:#ffffff14;border-color:#fff}}
+  #card{inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:#000;z-index:7;text-align:center}
+  #card.on{display:flex}
+  #card small{letter-spacing:.5em;color:var(--gold);font-size:13px}
+  #card h2{font-weight:300;font-size:clamp(28px,4.5vw,54px);letter-spacing:.2em;margin:12px 0 0}
+  html,body{touch-action:none;overscroll-behavior:none}
+  #touch{inset:0;display:none;z-index:4;pointer-events:none}
+  #stick{position:absolute;left:26px;bottom:34px;width:128px;height:128px;border-radius:50%;background:#ffffff18;border:2px solid #ffffff50;pointer-events:auto;touch-action:none}
+  #stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#ffffffa8;box-shadow:0 2px 10px #0008}
+  #tbtns{position:absolute;right:16px;bottom:30px;display:grid;grid-template-columns:repeat(2,64px);gap:10px;pointer-events:none}
+  #tbtns button{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:2px solid #ffffff60;background:#10182ccc;color:#fff;font-size:20px;line-height:1.1;padding:0;font-family:inherit;touch-action:none}
+  #tbtns button small{display:block;font-size:10px;opacity:.8}
+  #tbtns button.on{background:#ffd9a0;color:#222}
+  #tE{grid-column:1/3;width:100%;border-radius:32px;height:56px;background:#2a4a8acc}
+  @media (max-height:520px){#stick{width:104px;height:104px;bottom:20px}#tbtns{grid-template-columns:repeat(3,56px)}#tbtns button{width:56px;height:56px}#tE{grid-column:1/4;height:48px}}
+  #err{left:12px;bottom:12px;color:#f88;font:12px monospace;z-index:20;white-space:pre-wrap;max-width:80vw}
+  #hurt{inset:0;background:radial-gradient(ellipse at center,#0000 40%,#c00a 100%);opacity:0;transition:opacity .4s;z-index:3}
+  #stam{left:50%;bottom:22px;width:160px;height:3px;margin-left:-80px;background:#fff2;opacity:0;transition:opacity .3s}
+  #stam i{display:block;height:100%;background:#ffd9a0;width:100%}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div class="layer" id="hurt"></div>
+<div class="layer" id="cross"></div>
+<div class="layer" id="vf"><i></i><i></i><i></i><i></i><span>● REC</span><em id="vfinfo">RAW  1/125  ISO 800</em></div>
+<div class="layer" id="hint"></div>
+<div class="layer" id="obj"></div>
+<div class="layer" id="hp"></div>
+<div class="layer" id="pidtag"></div>
+<div class="layer" id="album"></div>
+<div class="layer" id="stam"><i></i></div>
+<div class="layer" id="toast"></div>
+<div class="layer" id="thumb"><canvas width="320" height="180"></canvas><div></div></div>
+<div id="bars"><div class="b t"></div><div class="b m"></div></div>
+<div class="layer" id="sub"></div>
+<div class="layer" id="skip">건너뛰기 ▸</div>
+<div id="dlg" class="layer"><div class="who"></div><div class="txt"></div><div class="ch"></div><div class="nx">E · 클릭 — 계속</div></div>
+<div id="note" class="layer"><div class="paper"><h3></h3><div class="body"></div><div class="close">E · 클릭 — 닫기</div></div></div>
+<div id="card" class="layer"><small></small><h2></h2></div>
+<div id="title" class="layer on">
+  <h1>하늘에서 섬까지</h1>
+  <p>FROM THE SKY TO THE ISLAND</p>
+  <input id="pidin" maxlength="12" placeholder="아이디를 입력하세요" autocomplete="off" spellcheck="false"><div class="go" id="gobtn">새로 시작</div><div class="go" id="contbtn" style="display:none;margin-top:12px;background:#ffffff1c">이어하기</div><div id="saveinfo" style="margin-top:10px;font-size:12px;color:#8fa3c0;letter-spacing:.08em"></div>
+  <div class="keys">WASD 이동 · Shift 달리기 · 마우스 시선<br>E 상호작용 · <b>Q 카메라</b> 켜기/끄기 · 클릭 촬영 · F 손전등 · Space 컷신 넘기기</div>
+</div>
+<div class="layer" id="touch"><div id="stick"><i></i></div><div id="tbtns"><button id="tE">E<small>상호작용</small></button><button id="tCam">📷<small>카메라</small></button><button id="tShot">●<small>촬영</small></button><button id="tF">🔦<small>손전등</small></button><button id="tRun">»<small>달리기</small></button></div></div>
+<div class="layer" id="err"></div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
