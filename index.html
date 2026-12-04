@@ -66,12 +66,12 @@
   #pidin:focus{border-color:#ffd9a0}
   #pidtag{left:50%;top:14px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:#ffffffa0;text-shadow:0 0 6px #000;z-index:2}
   #title .go{cursor:pointer}
-  #title .lg-badge{position:absolute;left:18px;top:18px;padding:10px 22px;background:#1f2630;border-radius:12px;font:700 clamp(16px,3.2vw,26px)/1 system-ui,sans-serif;letter-spacing:.12em;color:#fff;box-shadow:0 4px 14px #0008}
-  #title .lg-frame{width:clamp(84px,16vw,150px);aspect-ratio:1;background:#0d1a24;border:6px solid #1c1411;outline:3px solid #3a4a55;margin-bottom:clamp(14px,3vh,30px)}
-  #title .lg-sub{font:clamp(11px,2.2vw,20px) Georgia,serif;letter-spacing:.7em;color:#c9ced8;margin-right:-.7em}
-  #title h1{font:700 clamp(54px,13vw,150px)/1 Georgia,'Times New Roman',serif;letter-spacing:.04em;color:#edf1f4;text-shadow:0 0 28px #4fc3ea66;margin:4px 0 0}
-  #title .lg-line{width:min(40vw,320px);height:2px;background:#4fc3ea;margin:clamp(10px,2vh,22px) 0 12px}
-  #title p{margin:0 0 clamp(16px,3vh,32px);color:#4fc3ea;letter-spacing:.5em;font-size:clamp(14px,2.6vw,24px);margin-right:-.5em}
+  #title .lg-badge{position:absolute;left:18px;top:18px;padding:9px 20px;background:#2b2f36;border:1px solid #ffffff22;border-radius:999px;font:600 clamp(13px,2.6vw,20px)/1 system-ui,sans-serif;letter-spacing:.3em;color:#f0b866}
+  #title .lg-win{width:clamp(96px,17vw,160px);aspect-ratio:1;margin-bottom:clamp(14px,3vh,28px);filter:drop-shadow(0 0 24px #f0b86655)}
+  #title .lg-sub{font:italic clamp(10px,2vw,17px) Georgia,serif;letter-spacing:.45em;color:#d8cdb4;margin-right:-.45em}
+  #title h1{font:700 clamp(38px,9vw,96px)/1.15 'Noto Serif KR','Nanum Myeongjo',Georgia,serif;letter-spacing:.08em;color:#fff6e6;text-shadow:0 0 30px #f0b86644;margin:10px 0 6px}
+  #title .lg-wave{margin:6px 0 12px;max-width:50vw}
+  #title p{margin:0 0 clamp(16px,3vh,30px);color:#f0b866;letter-spacing:.35em;font-size:clamp(12px,2.2vw,18px);margin-right:-.35em}
   #title .keys{margin-top:44px;color:#8195b6;font-size:13px;line-height:2}
   @keyframes pulse{50%{background:#ffffff14;border-color:#fff}}
   #card{inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:#000;z-index:7;text-align:center}
@@ -115,11 +115,11 @@
 <div id="card" class="layer"><small></small><h2></h2></div>
 <div id="title" class="layer on">
   <div class="lg-badge">EXPLORE</div>
-  <div class="lg-frame"><svg viewBox="0 0 120 120" width="100%" height="100%"><g fill="none" stroke="#4fc3ea" stroke-width="3"><circle cx="60" cy="60" r="32"/><circle cx="60" cy="60" r="7"/><path d="M60 14v18M60 88v18M14 60h18M88 60h18"/><path d="M34 70q13-10 26 0t26 0" stroke-width="2" opacity=".7"/></g><circle cx="60" cy="60" r="2.4" fill="#f2486b"/></svg></div>
-  <div class="lg-sub">FROM THE SKY TO THE</div>
-  <h1>ISLAND</h1>
-  <div class="lg-line"></div>
-  <p>하늘에서 섬까지</p>
+  <div class="lg-win"><svg viewBox="0 0 120 120" width="100%" height="100%"><defs><linearGradient id="lgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3f8f"/><stop offset=".6" stop-color="#7fb3e6"/><stop offset="1" stop-color="#f4c98a"/></linearGradient><clipPath id="lgc"><circle cx="60" cy="60" r="44"/></clipPath></defs><g clip-path="url(#lgc)"><rect width="120" height="120" fill="url(#lgs)"/><path d="M0 84q30-8 60 0t60 0V120H0z" fill="#1d6a78"/><path d="M38 86q8-22 22-22t22 22z" fill="#1f4d36"/><path d="M52 66q8-14 10-2" stroke="#2f7a4c" stroke-width="4" fill="none"/><path d="M26 40l30 6 24-8-24 12z" fill="#fff" opacity=".95"/></g><circle cx="60" cy="60" r="44" fill="none" stroke="#e9d8b4" stroke-width="5"/><circle cx="60" cy="60" r="50" fill="none" stroke="#e9d8b4" stroke-width="1.5" opacity=".5"/></svg></div>
+  <div class="lg-sub">FROM THE SKY TO THE ISLAND</div>
+  <h1>하늘에서 섬까지</h1>
+  <svg class="lg-wave" viewBox="0 0 200 12" width="200" height="12"><path d="M0 6q12-8 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0" fill="none" stroke="#f0b866" stroke-width="2"/></svg>
+  <p>사진가 한서준의 섬 탐험</p>
   <input id="pidin" maxlength="12" placeholder="아이디를 입력하세요" autocomplete="off" spellcheck="false"><div class="go" id="gobtn">새로 시작</div><div class="go" id="contbtn" style="display:none;margin-top:12px;background:#ffffff1c">이어하기</div><div id="saveinfo" style="margin-top:10px;font-size:12px;color:#8fa3c0;letter-spacing:.08em"></div>
   <div class="keys">WASD 이동 · Shift 달리기 · 마우스 시선<br>E 상호작용 · <b>Q 카메라</b> 켜기/끄기 · 클릭 촬영 · F 손전등 · Space/화면 터치 컷신 넘기기</div>
 </div>
