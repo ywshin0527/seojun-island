@@ -66,6 +66,12 @@
   #pidin:focus{border-color:#ffd9a0}
   #pidtag{left:50%;top:14px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:#ffffffa0;text-shadow:0 0 6px #000;z-index:2}
   #title .go{cursor:pointer}
+  #title .lg-badge{position:absolute;left:18px;top:18px;padding:10px 22px;background:#1f2630;border-radius:12px;font:700 clamp(16px,3.2vw,26px)/1 system-ui,sans-serif;letter-spacing:.12em;color:#fff;box-shadow:0 4px 14px #0008}
+  #title .lg-frame{width:clamp(84px,16vw,150px);aspect-ratio:1;background:#0d1a24;border:6px solid #1c1411;outline:3px solid #3a4a55;margin-bottom:clamp(14px,3vh,30px)}
+  #title .lg-sub{font:clamp(11px,2.2vw,20px) Georgia,serif;letter-spacing:.7em;color:#c9ced8;margin-right:-.7em}
+  #title h1{font:700 clamp(54px,13vw,150px)/1 Georgia,'Times New Roman',serif;letter-spacing:.04em;color:#edf1f4;text-shadow:0 0 28px #4fc3ea66;margin:4px 0 0}
+  #title .lg-line{width:min(40vw,320px);height:2px;background:#4fc3ea;margin:clamp(10px,2vh,22px) 0 12px}
+  #title p{margin:0 0 clamp(16px,3vh,32px);color:#4fc3ea;letter-spacing:.5em;font-size:clamp(14px,2.6vw,24px);margin-right:-.5em}
   #title .keys{margin-top:44px;color:#8195b6;font-size:13px;line-height:2}
   @keyframes pulse{50%{background:#ffffff14;border-color:#fff}}
   #card{inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:#000;z-index:7;text-align:center}
@@ -108,10 +114,14 @@
 <div id="note" class="layer"><div class="paper"><h3></h3><div class="body"></div><div class="close">E · 클릭 — 닫기</div></div></div>
 <div id="card" class="layer"><small></small><h2></h2></div>
 <div id="title" class="layer on">
-  <h1>하늘에서 섬까지</h1>
-  <p>FROM THE SKY TO THE ISLAND</p>
+  <div class="lg-badge">EXPLORE</div>
+  <div class="lg-frame"><svg viewBox="0 0 120 120" width="100%" height="100%"><g fill="none" stroke="#4fc3ea" stroke-width="3"><circle cx="60" cy="60" r="32"/><circle cx="60" cy="60" r="7"/><path d="M60 14v18M60 88v18M14 60h18M88 60h18"/><path d="M34 70q13-10 26 0t26 0" stroke-width="2" opacity=".7"/></g><circle cx="60" cy="60" r="2.4" fill="#f2486b"/></svg></div>
+  <div class="lg-sub">FROM THE SKY TO THE</div>
+  <h1>ISLAND</h1>
+  <div class="lg-line"></div>
+  <p>하늘에서 섬까지</p>
   <input id="pidin" maxlength="12" placeholder="아이디를 입력하세요" autocomplete="off" spellcheck="false"><div class="go" id="gobtn">새로 시작</div><div class="go" id="contbtn" style="display:none;margin-top:12px;background:#ffffff1c">이어하기</div><div id="saveinfo" style="margin-top:10px;font-size:12px;color:#8fa3c0;letter-spacing:.08em"></div>
-  <div class="keys">WASD 이동 · Shift 달리기 · 마우스 시선<br>E 상호작용 · <b>Q 카메라</b> 켜기/끄기 · 클릭 촬영 · F 손전등 · Space 컷신 넘기기</div>
+  <div class="keys">WASD 이동 · Shift 달리기 · 마우스 시선<br>E 상호작용 · <b>Q 카메라</b> 켜기/끄기 · 클릭 촬영 · F 손전등 · Space/화면 터치 컷신 넘기기</div>
 </div>
 <div class="layer" id="touch"><div id="stick"><i></i></div><div id="tbtns"><button id="tE">E<small>상호작용</small></button><button id="tCam">📷<small>카메라</small></button><button id="tShot">●<small>촬영</small></button><button id="tF">🔦<small>손전등</small></button><button id="tRun">»<small>달리기</small></button></div></div>
 <div class="layer" id="err"></div>

@@ -86,6 +86,8 @@ function initInput(){
   cv.addEventListener('contextmenu',e=>e.preventDefault());
   $('dlg').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')G.onAdvance()});
   $('note').addEventListener('click',()=>G.onAdvance());
+  // 모바일: 컷신 중 화면을 터치하면 다음 장면으로
+  document.addEventListener('touchstart',e=>{if(G.mode==='cine'&&G._cine&&!e.target.closest('#skip'))G.onSkip()},{passive:true});
   $('skip').addEventListener('click',()=>{if(G._cine)G._cine.skipAll=true});
 }
 G.interact=function(){const t=G._tgt;if(!t||G.mode!=='play')return;G.setHint('');G.audio.sfx('click');if(t.use)t.use()};
