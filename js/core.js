@@ -408,7 +408,7 @@ A.sfx=function(name,arg){
     case 'alarm': tone(880,.25,{type:'square',gain:.08});setTimeout(()=>tone(660,.25,{type:'square',gain:.08}),280);break;
     case 'thud': burst(.9,{buf:'brown',f:500,f2:60,gain:.9});tone(70,.7,{f2:28,gain:.6});break;
     case 'crash': burst(2.2,{buf:'brown',f:3000,f2:80,gain:1,att:.01});burst(1.2,{type:'highpass',f:900,f2:300,gain:.5});tone(55,1.8,{f2:20,gain:.7});break;
-    case 'growl': tone(110+Math.random()*30,.6,{type:'triangle',f2:70,gain:.07});burst(.5,{buf:'brown',type:'bandpass',f:300,gain:.14});break;
+    case 'growl': tone(130+Math.random()*30,.5,{type:'triangle',f2:95,gain:.03});burst(.35,{buf:'brown',type:'bandpass',f:300,gain:.05});break;
     case 'hurt': burst(.35,{buf:'brown',f:700,f2:150,gain:.7});tone(120,.3,{f2:60,gain:.3});break;
     case 'pickup': tone(660,.12,{gain:.12});setTimeout(()=>tone(990,.2,{gain:.12}),90);break;
     case 'clue': tone(523,.5,{gain:.12});setTimeout(()=>tone(659,.5,{gain:.12}),120);setTimeout(()=>tone(784,.9,{gain:.12}),240);break;

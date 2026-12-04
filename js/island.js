@@ -299,6 +299,15 @@ export function createIsland(ST){
     world.infected.push(p);return p;
   }
   [[-52,-2,10],[-42,-14,8],[-56,12,9],[-40,6,8],[-60,-22,7],[-45,-30,8],[-30,38,9],[-20,60,10],[-10,-62,9],[-28,-48,8],[-6,-70,8],[10,-82,6],[-8,-84,7],[8,18-40,10]].forEach(([x,z,r],i)=>spawnInfected(x,z,r,i));
+  // 안전 구역: 서윤의 오두막 안, 연구소 안 — 감염자는 들어오지도, 쫓아오지도 못한다
+  function inSafe(x,z){
+    const lx0=LX-BW/2,lx1=LX+BW/2;
+    if(x>lx0-.3&&x<lx1+.3&&z>zN-.3&&z<zS+.6)return true;
+    const g=hutList[SEOYUN_HUT],c=Math.cos(g.rotation.y),sn=Math.sin(g.rotation.y),dx=x-g.position.x,dz=z-g.position.z;
+    const lx=dx*c-dz*sn,lz=dx*sn+dz*c;
+    return Math.abs(lx)<2.7&&Math.abs(lz)<2.3;
+  }
+  world.inSafe=inSafe;
   const _d=V3(),_f=V3();
   function updateInfected(dt,t){
     const P=G.pos;
@@ -311,7 +320,9 @@ export function createIsland(ST){
         p.position.y=H(p.position.x,p.position.z);continue}
       // 감지
       let sees=false;
-      if(dist<26&&G.mode==='play'){
+      const hidden=inSafe(P.x,P.z);
+      if(hidden&&(u.st==='chase'||u.st==='alert')){u.st='patrol';u.alert=0;u.wt=0}
+      if(!hidden&&dist<26&&G.mode==='play'){
         _f.set(-Math.sin(u.face),0,-Math.cos(u.face)); // 얼굴 방향 (전방은 -z)
         const ang=Math.acos(clamp(_f.dot(to.clone().normalize()),-1,1));
         const sneak=G.moving?(G.sprinting?10:5.5):2.4;
@@ -326,7 +337,7 @@ export function createIsland(ST){
       else if(u.st==='alert'){u.alert-=dt;if(u.alert<=0)u.st='patrol'}
       let sp=0;
       if(u.st==='chase'){
-        u.face=Math.atan2(-to.x,-to.z);sp=3.0;
+        u.face=Math.atan2(-to.x,-to.z);sp=2.5;
         if(dist<.95&&u.hitCd<=0&&G.mode==='play')damage(p);
       }else{
         u.wt-=dt;
@@ -339,13 +350,14 @@ export function createIsland(ST){
       p.rotation.y=Math.PI+(-0)+u.face*0; // 아래에서 설정
       const fx=-Math.sin(u.face),fz=-Math.cos(u.face);
       const nx=p.position.x+fx*sp*dt,nz=p.position.z+fz*sp*dt;
-      if(sp>0&&!world.blocked(nx,nz,.3)){p.position.x=nx;p.position.z=nz}
+      if(sp>0&&inSafe(nx,nz)){u.wt=0;u.st='patrol'}   // 안전 구역에는 들어가지 않는다
+      else if(sp>0&&!world.blocked(nx,nz,.3)){p.position.x=nx;p.position.z=nz}
       else if(sp>0){u.wt=0;if(u.st==='chase'){const a=u.face+(Math.random()<.5?1.2:-1.2);const sx=p.position.x-Math.sin(a)*sp*dt,sz=p.position.z-Math.cos(a)*sp*dt;if(!world.blocked(sx,sz,.3)){p.position.x=sx;p.position.z=sz}}}
       p.position.y=H(p.position.x,p.position.z);
       // makePerson은 +z가 전면: 전방(-z) 이동과 맞추려면 face에 π를 더한다
       p.rotation.y=u.face+Math.PI;
       if(sp>0)animateWalk(p,t,sp>1?1.1:.55);else animateIdle(p,t);
-      if(dist<22&&u.st==='patrol'&&u.growl<=0){u.growl=7+Math.random()*7;if(dist<16)G.audio.sfx('growl')}
+      if(dist<22&&u.st==='patrol'&&u.growl<=0){u.growl=14+Math.random()*10;if(dist<10)G.audio.sfx('growl')}
     }
   }
   function damage(p){
@@ -428,7 +440,7 @@ export function createIsland(ST){
   P('village','침묵한 마을',()=>V3(VIL.x,VIL.y+6,VIL.z),50,()=>{if(!C.villageShot){C.villageShot=true;G.toast('📷 아무도 없는 마을. 사람이 살던 흔적만 남아 있다.')}},null,.8);
   P('desk','서윤의 책상과 어린 시절 사진',()=>V3(shp.x+1.1,shp.y+1.4,shp.z-1.6),6,()=>{G.toast('📷 벽에 붙은 사진 속 아이들이 웃고 있다')});
   P('lab','연구소 전경',()=>V3(LX,LY+4,LZ),60,()=>{if(!C.labShot){C.labShot=true;G.toast('📷 붉은 경고등이 깜빡이는 연구소')}},null,.9);
-  P('infected','감염자 기록',()=>{const n=world.nearestInfected();return n?V3(n.position.x,n.position.y+1.2,n.position.z):V3(0,-99,0)},14,()=>{if(!C.infShot){C.infShot=true;G.audio.sfx('clue');G.toast('📷 감염자를 기록했다.\n그들의 눈이 붉다. 그러나 어딘가 슬퍼 보인다.');ST.refreshObjIsl()}},null,.7);
+  P('infected','감염자 기록',()=>{const n=world.nearestInfected();return n?V3(n.position.x,n.position.y+1.2,n.position.z):V3(0,-99,0)},14,()=>{if(!C.infShot){C.infShot=true;G.audio.sfx('clue');G.toast('📷 감염자를 기록했다.\n그들의 눈빛이 흐리다. 어딘가 슬퍼 보인다.');ST.refreshObjIsl()}},null,.7);
 
   /* ============ 체크포인트 ============ */
   const CP=[{pos:V3(0,0,126),yaw:0},{pos:V3(-46,0,30),yaw:Math.PI*.05},{pos:V3(-18,0,-44),yaw:Math.PI},{pos:V3(0,0,-76),yaw:0},{pos:V3(0,0,-92),yaw:0}];

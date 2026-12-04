@@ -48,7 +48,7 @@ export function makePerson({skin=0xe0b394,shirt=0x4a5d7a,pants=0x2a2e3a,hair=0x1
   const mPants=new THREE.MeshStandardMaterial({color:infected?0x2b2926:pants,roughness:.9,...(hi?{map:FABRIC()}:{})});
   const mHair=new THREE.MeshStandardMaterial({color:hair,roughness:.6});
   const mShoe=new THREE.MeshStandardMaterial({color:shoes,roughness:.5});
-  const mEye=new THREE.MeshStandardMaterial({color:infected?0xff2a1a:0x120c08,emissive:infected?0xff1a0a:0x000000,emissiveIntensity:infected?2.2:0});
+  const mEye=new THREE.MeshStandardMaterial({color:infected?0xd9a35a:0x120c08,emissive:infected?0xc98a3a:0x000000,emissiveIntensity:infected?.7:0});
   const root=new THREE.Group();g.add(root);          // 골반 기준
   root.position.y=.95;
   const torso=new THREE.Mesh(gCap(.16,.34),mShirt);torso.position.y=.3;torso.castShadow=true;root.add(torso);
